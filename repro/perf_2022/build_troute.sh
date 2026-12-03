@@ -26,8 +26,9 @@
 #     Apple clang 21; the current code declares them `void`);
 #   * era only: NETCDFINC comes from nf-config (compiler.sh hard-codes an openmpi path).
 #
-# AI-written (Claude, 2026-11-04); not yet reviewed. NOT YET RUN: gfortran
-# and netCDF-Fortran were not installed on the machine where it was written.
+# AI-written (Claude, 2026-11-04); not yet reviewed. Written on a machine without gfortran
+# and netCDF-Fortran; built all four arms on the reference machine (Apple M4 Max, 16 cores,
+# 64 GB) on 2026-11-10 (results/remote_env.txt).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 CODE=${1:?usage: build_troute.sh era|current [original|corrected]}
@@ -61,7 +62,7 @@ for t in "${TOOLS[@]}"; do command -v "$t" >/dev/null || missing+=("$t"); done
 if ((${#missing[@]})); then
   echo "ERROR: missing tools: ${missing[*]}" >&2
   echo "  Apple-silicon Mac (Homebrew): brew install gcc netcdf netcdf-fortran   # gcc provides gfortran" >&2
-  echo "  Intel Mac: conda-forge gfortran + netcdf-fortran (see README.md, Lab Mac); export F90=..." >&2
+  echo "  Intel Mac: conda-forge gfortran + netcdf-fortran (see README.md, Stage ii); export F90=..." >&2
   echo "  Debian/Ubuntu:    apt install gfortran make git libnetcdf-dev libnetcdff-dev" >&2
   echo "  RHEL/Rocky:       dnf install gcc-gfortran make git netcdf-devel netcdf-fortran-devel" >&2
   exit 1

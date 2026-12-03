@@ -15,8 +15,9 @@
 # anything); export MALLOC_ARENA_MAX / OMP_NUM_THREADS yourself for a tuning arm, and
 # measure.py records them.
 #
-# AI-written (Claude, 2026-11-04); not yet reviewed. NOT YET RUN against a
-# t-route build (no Fortran compiler on the machine where it was written).
+# AI-written (Claude, 2026-11-04); not yet reviewed. Written on a machine without a Fortran
+# compiler; ran the 16 January-2018 CONUS cases on the reference machine (Apple M4 Max,
+# 16 cores, 64 GB), 2026-11-10 to 2026-11-15 (results/README.md).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 LABEL=${1:?usage: run_case.sh BUILD_LABEL RUN_DIR [REPEAT]}

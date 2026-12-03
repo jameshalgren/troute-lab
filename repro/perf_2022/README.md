@@ -1,4 +1,4 @@
-# perf_2022: repeat the 2022 one-year CONUS t-route timing (plan and setup scripts)[^ai]
+# perf_2022: repeat the 2022 one-year CONUS t-route timing[^ai]
 
 ## Taking this on (handoff brief)
 
@@ -17,7 +17,8 @@ This is a self-contained subtask: anyone can run it end to end.
   hydrology needed to run it; knowing what the record says about the 2022 run
   (Question, Configuration) helps to judge results.
 - **Start here:** stage 0 (builds), then stage i-a (one CONUS week), on any machine. Long
-  runs (ii-a, ii-b) go on the lab Mac (see Status) or an equivalent.
+  runs (ii-a, ii-b) go on the reference machine (Apple M4 Max, 16 cores, 64 GB; see Status)
+  or an equivalent.
 - **Done when:** `summarize.py` produces the table in "What to measure" for ii-a (all four
   builds, plus the two earlier `nogil` builds) and ii-b (`era-original`, `current-corrected`),
   with three repeats of the week
@@ -27,9 +28,16 @@ This is a self-contained subtask: anyone can run it end to end.
   was, start from the record: the
   [NOAA-OWP/t-route#526](https://github.com/NOAA-OWP/t-route/issues/526#issuecomment-1049031284)
   comment quoted under Question, its authors, and the PRs before it (Configuration).
-- **Status (2026-11-04):** the plan and scripts exist, nothing has run. The toolchain
-  is being installed and the lab Mac configured (Apple M4 Max, 16 cores, 64 GB,
-  macOS 26.7.1, 434 GB free; checked over SSH 2026-11-04).
+- **Status (2026-11-17):** stage ii-a (CONUS, January 2018) has run on the reference
+  machine (macOS 26.7.1, 12 performance + 4 efficiency cores; `results/remote_env.txt`).
+  The queue of 17 entries ran from 2026-11-10 05:26 UTC to 2026-11-15 04:57 UTC: all four
+  builds × {by-subnetwork-jit-clustered 24-h and 12-h loops, by-subnetwork-jit 24-h,
+  by-network 24-h}, 12 workers. One entry failed (2026-11-10, `current-corrected`
+  jit-clustered 24-h, before the 1-hour forcing fix: current-code runs now start 1 h
+  later, see `make_configs.py`); it was queued again as entry 17 and succeeded, so all 16
+  cases have one run each. Results and caveats: [`results/README.md`](results/README.md).
+  Not run on the reference machine yet: stage ii-b (the year), ii-c (WRF-Hydro), the
+  `nogil` builds and the waterbody arm.
 
 ## Question
 
@@ -181,7 +189,7 @@ NOHRSC's
 [water.noaa.gov/about/nwm](https://water.noaa.gov/about/nwm); a v3.0 tarball sits beside
 it). It holds `NWM_parameters_v2.1/` with RouteLink, LAKEPARM, nudgingParams, Fulldom and
 spatial weights for CONUS, HI and PRVI, plus `md5sum.txt` (files dated 2021-03-08). Checked
-on the lab Mac 2026-11-10:
+on the reference machine 2026-11-10:
 - its `RouteLink_CONUS.nc` is byte-identical to the HydroShare copy (SHA-256 `1b95f69a…`);
 - `LAKEPARM_CONUS.nc` (SHA-256 `fc74940d…`, MD5 as in `md5sum.txt`) has 5,783 `lake_id`s,
   exactly the RouteLink's 5,783 nonzero `NHDWaterbodyComID`s;
@@ -206,9 +214,9 @@ magnitude.
 | i-a. CONUS, 1 week | laptop (M5: 4 performance + 6 efficiency cores, 32 GiB) | ~1.2 GB / 0.8 GB | 10–20 GB with 12-h loops | 20 min – 2 h | 5 variants × 2–4 builds |
 | i-b. Potomac (16,454 segments), 1 year, serial | Mac | the yearly pass: ~60–90 GB transferred; subset 0.5 GB (+42 GB if the CONUS slim files are kept for stage ii) | < 2 GB | 0.5–1.5 h | 4 (2 × 2) |
 | i-c. Ohio (230,729 segments), 1 year (optional) | Mac | subset ~5.3 GB, same pass | 3–6 GB | serial 7–20 h; 4 workers 2–6 h | 2–4 |
-| ii-a. CONUS, January 2018 | lab Mac | 3.6 GB (or the year) | 20–40 GB (24-h loops) | ~1.5 h if #501's throughput holds | ~10–14 |
-| ii-b. CONUS, calendar 2018 | lab Mac | 42 GB slim (+97 GB for CHRTOUT output) | 20–40 GB | era: 17.7–22 h on 2021-class hardware; current: unknown (measure ii-a first) | 2 (+2 kernel arms) |
-| ii-c. WRF-Hydro channel-only reference (optional) | lab Mac or a Linux machine | 417 GB full CHRTOUT or the slim files; NWM v2.1 domain files (not found publicly) | ? | 4.5 h reported | 1 |
+| ii-a. CONUS, January 2018 | reference machine | 3.6 GB (or the year) | 20–40 GB (24-h loops) | ~1.5 h if #501's throughput holds | ~10–14 |
+| ii-b. CONUS, calendar 2018 | reference machine | 42 GB slim (+97 GB for CHRTOUT output) | 20–40 GB | era: 17.7–22 h on 2021-class hardware; current: unknown (measure ii-a first) | 2 (+2 kernel arms) |
+| ii-c. WRF-Hydro channel-only reference (optional) | reference machine or a Linux machine | 417 GB full CHRTOUT or the slim files; NWM v2.1 domain files (not found publicly) | ? | 4.5 h reported | 1 |
 
 Memory reasoning: per loop, era code holds the result array of every segment
 (2.78 M × (steps + 1) × 3 × float32 = 4.8 GB for 12-h loops, 9.6 GB for 24-h loops), the
@@ -244,12 +252,12 @@ uv run --locked python fetch_inputs.py forcing 2018-01-01_00 2019-01-01_00 --mas
 uv run --locked python summarize.py
 ```
 
-### Stage ii (lab Mac)
+### Stage ii (reference machine)
 
-The long runs are on a lab computer via remote access. Spec: Apple M4 Max (arm64), 16 cores, 64 GB,
+The long runs are on the reference machine, reached by remote access. Spec: Apple M4 Max (arm64), 16 cores, 64 GB,
 macOS 26.7.1, 434 GB free; Homebrew present; no gfortran, netCDF-Fortran or uv. The 16-core
-M4 Max is 12 performance + 4 efficiency cores by Apple's specification (not yet read from
-`hw.perflevel0.physicalcpu`). `remote_check.sh` reports these (`sysctl hw.ncpu hw.physicalcpu hw.perflevel0.physicalcpu
+M4 Max is 12 performance + 4 efficiency cores (read by `remote_check.sh` from
+`hw.perflevel0.physicalcpu`, 2026-11-10). `remote_check.sh` reports these (`sysctl hw.ncpu hw.physicalcpu hw.perflevel0.physicalcpu
 hw.memsize machdep.cpu.brand_string`, `sw_vers`, `uname -m`, Rosetta, Homebrew, sleep
 settings, disk). **Needs configuration**: the key, the toolchain install, and the data download.
 
@@ -264,7 +272,7 @@ What the CPU type changes:
 | Rosetta | `build_troute.sh` refuses to run in a Rosetta (x86_64-translated) shell | – |
 | `cpu_pool` | the performance-core count (`hw.perflevel0.physicalcpu`); efficiency cores are much slower and make the JIT barrier wait | physical cores (`hw.physicalcpu`), not hyperthreads |
 
-On the lab Mac:
+On the reference machine:
 
 ```bash
 git clone <this repository> && cd <clone>/repro/perf_2022     # or copy repro/perf_2022 + repro/kernel_fixes
@@ -326,7 +334,7 @@ routing phase; extrapolated hours per simulated CONUS year.
 
 Comparison with 2022:
 - **Hardware.** Cheyenne (retired 2023-12-31) cannot be rerun. Use `era-original` on the
-  lab Mac as the anchor: hardware factor h = 22 h / (era-original year hours), and
+  reference machine as the anchor: hardware factor h = 22 h / (era-original year hours), and
   report current builds both as measured and scaled by h. If era-original lands far from
   17.7–22 h × (expected per-core speed ratio), the configuration guess is wrong; run the
   method/loop sweep to find which setting reproduces it.
@@ -389,11 +397,12 @@ Comparison with 2022:
 | `build_troute.sh` | one build into `build/<code>-<kernel>/` (`ONLY_ENV=1`: source, patches, env only) |
 | `run_case.sh` | one measured run |
 | `measure.py` | wall, CPU, process-tree memory sampling |
-| `summarize.py` | `results/summary.{csv,md}` with the derived columns |
-| `remote_check.sh` | environment report for the lab Mac (macOS; a Linux branch is kept); optional builds |
+| `summarize.py` | `results/summary.{csv,md}` with the derived columns (`PERF2022_RESULTS=DIR` reads runs elsewhere) |
+| `remote_check.sh` | environment report for the reference machine (macOS; a Linux branch is kept); optional builds |
 | `reference_2022.json` | the 2022 reference numbers with sources |
 
-Generated, gitignored: `data/`, `build/`, `results/`, `.venv/`.
+Generated, gitignored: `data/`, `build/`, `results/`, `.venv/`. The one tracked file under
+`results/` is `results/README.md`, the written record of the runs (added with `git add -f`).
 
 ## What was tested (2026-11-04, macOS 26.7.1, Apple M5)
 
@@ -413,7 +422,9 @@ Generated, gitignored: `data/`, `build/`, `results/`, `.venv/`.
   peak RSS 2.3 GB.
 - `build_troute.sh` with `ONLY_ENV=1` for era and current (source fetch by SHA, 8 patches,
   hashed envs); the compile steps, `run_case.sh` with t-route, and every runtime estimate
-  above are **untested**.
+  above were **untested** on 2026-11-04. Since then the four builds compiled and the 16
+  January cases ran on the reference machine (2026-11-10 to 11-15, see Status); the
+  measured times are in `results/README.md`.
 - `measure.py`, `summarize.py` (on a synthetic log carrying #501's numbers: 17.7 h per
   year), `remote_check.sh` (on the Apple-silicon laptop only; the Intel-Mac branch is untested).
 

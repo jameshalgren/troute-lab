@@ -8,11 +8,11 @@
 #   --build         if every tool is present: build_troute.sh era original + current corrected
 #   --build-all     the full 2 x 2: era/current x original/corrected kernel
 #
-# Written for a lab computer reached by remote access. Copy repro/perf_2022 and repro/kernel_fixes there
+# Written for the reference machine (Apple M4 Max, 16 cores, 64 GB), reached by remote access. Copy repro/perf_2022 and repro/kernel_fixes there
 # (or clone this repository) and run it in a native shell. A Linux branch is kept for other
 # machines. The report is also written to results/remote_env.txt.
 #
-# What the CPU type changes for the 2022-era build (details in README.md, "Lab Mac"):
+# What the CPU type changes for the 2022-era build (details in README.md, "Stage ii (reference machine)"):
 #   Apple silicon: the 2022 wheels of netCDF4, pyproj, fiona do not exist for arm64, so
 #                  envs/era-macos-arm64.txt uses newer ones; Homebrew has gcc/netcdf
 #                  bottles for arm64 macOS 14 and later only.
@@ -20,8 +20,8 @@
 #                  Linux); but Homebrew has no Intel macOS bottles of gcc or netcdf
 #                  (2026-11-04), so the toolchain comes from a source build or conda-forge.
 #
-# AI-written (Claude, 2026-11-04); not yet reviewed. Tested only on an
-# Apple-silicon laptop.
+# AI-written (Claude, 2026-11-04); not yet reviewed. Tested on an Apple-silicon laptop and
+# on the reference machine (2026-11-10); the Intel-Mac and Linux branches are untested.
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 DATA_DIR=$HERE
@@ -131,7 +131,7 @@ if ((${#need[@]})); then
     echo "   RHEL/Rocky:    sudo dnf install gcc-gfortran make git netcdf-devel netcdf-fortran-devel"
   fi
   echo "   uv:            curl -LsSf https://astral.sh/uv/install.sh | sh"
-  echo "   (nothing was installed; installs need the author's approval)"
+  echo "   (nothing was installed; installs need approval)"
 fi
 
 if [[ "$BUILD" != none ]]; then

@@ -57,7 +57,7 @@ def build(a) -> tuple[dict, dict]:
     nts = a.hours * 3600 // dt
     # No synthetic_wb_segments: with waterbodies off, a6efbf4e renames the four Great Lakes
     # links (4800002 -> 999004800002, ...) in the network but not in the CHRTOUT lateral
-    # inflow, and fails with KeyError '[999004800002] not in index' (lab Mac, 2026-11-10).
+    # inflow, and fails with KeyError '[999004800002] not in index' (reference machine: Apple M4 Max, 16 cores, 64 GB; 2026-11-10).
     # Unrenamed, they are ordinary MC segments in both builds.
     sn = {"geo_file_path": str(a.routelink.resolve())}
     if a.mask:

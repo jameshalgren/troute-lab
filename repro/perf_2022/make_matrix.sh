@@ -4,8 +4,9 @@
 #
 #   make_matrix.sh smoke        Stage i  (laptop): CONUS one week; Potomac one year
 #   make_matrix.sh ohio         Stage i, optional: Ohio one year
-#   make_matrix.sh month NCPU   Stage ii (lab Mac): CONUS January 2018, NCPU workers
-#   make_matrix.sh year NCPU    Stage ii (lab Mac): CONUS calendar 2018, NCPU workers
+#   make_matrix.sh month NCPU   Stage ii (the reference machine: Apple M4 Max, 16 cores, 64 GB):
+#                               CONUS January 2018, NCPU workers
+#   make_matrix.sh year NCPU    Stage ii (reference machine): CONUS calendar 2018, NCPU workers
 #
 # Each configuration goes to results/<case>/<variant>/<era|current>/ (config.yaml,
 # case.json); run_case.sh <build label> <that directory> runs it. Inputs must exist
