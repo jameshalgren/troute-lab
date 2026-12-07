@@ -1,0 +1,41 @@
+{
+  "wrfhydro_mc_x_factor": {
+    "source": "repro/wrfhydro_mc_x_factor/results/fig_potomac_map.png",
+    "run_utc": null,
+    "commit": null,
+    "uncommitted_changes": null,
+    "note": "no run record (repro/wrfhydro_mc_x_factor/results/provenance.json)"
+  },
+  "short_ts_switch": {
+    "source": "repro/short_ts_switch/results/fig_gauge_hydrographs.png",
+    "run_utc": "2026-10-09T20:55:54+00:00",
+    "commit": "6d480b7963ebdeea8b812709986dfbb177c890e3",
+    "uncommitted_changes": true,
+    "public": false,
+    "code_url": null
+  },
+  "network_stats": {
+    "source": "repro/network_stats/results/fig_makespan.png",
+    "run_utc": "2026-11-12T21:29:48+00:00",
+    "commit": "d203d8e2887560b7a904446be77c9bc92d39d1e6",
+    "uncommitted_changes": true,
+    "public": false,
+    "code_url": null
+  },
+  "diffusive_mainstem": {
+    "source": "repro/diffusive_mainstem/results/fig_config_maps.png",
+    "run_utc": "2026-10-28T22:52:31+00:00",
+    "commit": "3be359b6d6d3ee3f9821c153cdbbf4937bc975c5",
+    "uncommitted_changes": true,
+    "public": false,
+    "code_url": null
+  },
+  "mc_courant_timestep": {
+    "source": "repro/mc_courant_timestep/results/courant_test_hydrographs.png",
+    "run_utc": "2026-10-09T02:12:50+00:00",
+    "commit": "6d480b7963ebdeea8b812709986dfbb177c890e3",
+    "uncommitted_changes": false,
+    "public": false,
+    "code_url": null
+  }
+}

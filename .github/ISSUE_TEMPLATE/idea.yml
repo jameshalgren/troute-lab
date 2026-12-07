@@ -1,0 +1,20 @@
+name: I have an idea
+description: Suggest an improvement, a new test, or a question one of the experiments should answer.
+labels: ["enhancement"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or experiment
+      description: Where you were. The feedback tab fills this in.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: This issue is public. Please do not include private information.

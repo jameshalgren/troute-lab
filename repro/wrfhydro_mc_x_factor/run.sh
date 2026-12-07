@@ -11,6 +11,9 @@
 #      ../short_ts_switch/run.sh to have been run first (its inputs are reused), else skipped
 #   1b. (after part 2) part 1 under NWM conditions: reaches.py, single reaches with NWM v3.1.7 link
 #      lengths, slopes and channel geometry, inflow = part 2's storm hydrograph at a gauge (added 2026-11-02)
+#   then (added 2026-12-07) results/provenance.json (run time, repo commit, uncommitted-changes flag;
+#      written before the map, which also refreshes the committed figures/fig_potomac_map.png) and
+#      the Potomac map (fetch_map_data.py, potomac_map.py), skipped with QUICK=1
 # QUICK=1 runs part 1 only; SKIP_TROUTE=1 skips part 3. Wall-clock times go to the timing files.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -51,6 +54,24 @@ if [ -z "${QUICK:-}" ]; then
     echo "skip    part 3 (T-Route): set up ../short_ts_switch first, or unset SKIP_TROUTE"
   fi
   uv run --locked python potomac_analyze.py | tee results/potomac_table.txt
+fi
+
+uv run --locked python -c "
+import sys
+from pathlib import Path
+sys.path.insert(0, '.')
+import provenance
+from build_harness import WRF_REPO, WRF_SHA
+from fetch_data import ROUTELINK_DEST
+provenance.write(Path('.').resolve(), Path('results'),
+    inputs={k: p for k, p in {'RouteLink_CONUS.nc': ROUTELINK_DEST}.items() if p.exists()},
+    sources={'wrf_hydro': {'repo': 'https://github.com/' + WRF_REPO, 'commit': WRF_SHA}},
+    compilers=[['${FC:-gfortran}', '--version']])
+print('ok      results/provenance.json')
+"
+if [ -z "${QUICK:-}" ]; then
+  uv run --locked python fetch_map_data.py
+  uv run --locked python potomac_map.py
 fi
 
 uv run --locked python check.py

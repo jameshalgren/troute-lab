@@ -21,6 +21,7 @@ uv run --locked python build_troute.py ${FORCE:+--force}
 uv run --locked python make_inputs.py
 uv run --locked python run_experiment.py --jobs "${JOBS:-4}" ${FORCE:+--force}
 uv run --locked python analyze.py
+uv run --locked python fig_gauges.py   # four-gauge figure + gauge_peaks.csv (troute-lab catalog image; added 2026-12-07)
 JOBS="${JOBS:-4}" uv run --locked python mechanism.py
 rm -rf results/rerun
 uv run --locked python run_experiment.py --jobs "${JOBS:-4}" --rerun results/rerun

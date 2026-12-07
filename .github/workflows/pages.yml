@@ -34,6 +34,8 @@ jobs:
         run: |
           mkdir -p _site/data
           cp explorer/index.html _site/
+          # Experiments catalog (page + take-home images; exported from the paper repo)
+          cp -R explorer/experiments _site/experiments
           python3 - <<'EOF'
           import json, shutil
           b = json.load(open("data_bundles.json"))["bundles"]["explorer"]

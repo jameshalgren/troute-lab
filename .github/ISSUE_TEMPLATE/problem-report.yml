@@ -1,0 +1,21 @@
+name: Something is wrong or unclear
+description: An error, broken link, wrong number, or confusing explanation in an experiment or on the site.
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page or experiment
+      description: Where you were. The feedback tab fills this in.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong or unclear?
+      description: What you saw, and what you expected instead. Command output or a screenshot helps.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: This issue is public. Please do not include private information.
