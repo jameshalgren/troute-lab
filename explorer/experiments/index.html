@@ -91,6 +91,30 @@ footer { color: var(--muted); font-size: 12px; margin-top: 28px; max-width: 760p
 .feedback-tab__menu a:hover, .feedback-tab__menu a:focus-visible { background: var(--wash); }
 .feedback-tab__menu small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
 @media print { .feedback-tab { display: none; } }
+
+/* grouped button row; collapsible sections (arrow at each section heading) */
+.groups { margin: 0 0 22px; }
+.grp { display: grid; grid-template-columns: 15.5em minmax(0, 1fr); gap: 4px 10px; align-items: baseline;
+  padding: 6px 0; border-top: 1px solid var(--grid); }
+.grp:last-child { border-bottom: 1px solid var(--grid); }
+.grp .index { margin: 0; }
+.gl { color: var(--ink); font-weight: 600; font-size: 12.5px; }
+@media (max-width: 600px) { .grp { grid-template-columns: minmax(0, 1fr); } }
+details.group { scroll-margin-top: 12px; }
+details.group > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  margin: 30px 0 10px; padding: 4px 0 6px; border-bottom: 2px solid var(--ink); }
+details.group > summary::-webkit-details-marker { display: none; }
+details.group > summary::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 3px 3px 4px;
+  border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+  transform: rotate(45deg); transition: transform .15s ease; }
+details.group:not([open]) > summary::before { transform: rotate(-45deg); margin-bottom: 0; }
+details.group:not([open]) > summary { margin-bottom: 0; }
+details.group > summary:hover h2 { color: var(--accent); }
+details.group > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+details.group h2 { font-size: 15px; font-weight: 650; color: var(--ink); margin: 0; }
+details.group h2 span { color: var(--muted); font-weight: 400; font-size: 12.5px; margin-left: 8px; white-space: nowrap; }
+details.group > article:first-of-type { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { details.group > summary::before { transition: none; } }
 </style>
 </head>
 <body>
@@ -106,52 +130,44 @@ or the National Water Model (NWM) channel routing. One command, <code>repro/&lt;
 fetches pinned inputs, runs the test and checks the results. The packages were built with extensive
 help from AI (Claude, mostly) and are under active review. Please note the review status indicated below each experiment description.</p>
 
-<ul class="index" aria-label="Experiments on this page">
-  <li><a href="#wrfhydro_mc_x_factor">X factor</a></li>
-  <li><a href="#short_ts_switch">Short-time-step assumption</a></li>
-  <li><a href="#network_stats">Independent networks</a></li>
-  <li><a href="#perf_2022">Operational viability and timing</a></li>
-  <li><a href="#jit_scheduling">JIT scheduling</a></li>
-  <li><a href="#kernel_fixes">Kernel fixes</a></li>
-  <li><a href="#upstream_inflow_patch">Upstream inflow</a></li>
-  <li><a href="#diffusive_mainstem">Diffusive mainstem</a></li>
-  <li><a href="#mc_courant_timestep">Courant</a></li>
-  <li><a href="#mc_cost_variability">Computational cost of high flows</a></li>
-  <li><a href="#nwm_scale">Daily volume</a></li>
-  <li><a href="#routelink_topwidth">Floodplain width</a></li>
-  <li><a href="#nwm_parameter_archives">Parameter files</a></li>
-</ul>
+<div class="groups" aria-label="Experiments on this page">
+<div class="grp">
+  <a class="gl" href="#g-numerics">Numerics, performance, and workload</a>
+  <ul class="index">
+    <li><a href="#short_ts_switch">Short-time-step assumption</a></li>
+    <li><a href="#mc_courant_timestep">Courant</a></li>
+    <li><a href="#network_stats">Independent networks</a></li>
+    <li><a href="#jit_scheduling">JIT scheduling</a></li>
+    <li><a href="#perf_2022">Operational viability and timing</a></li>
+    <li><a href="#mc_cost_variability">Computational cost of high flows</a></li>
+    <li><a href="#nwm_scale">Daily computation volume</a></li>
+  </ul>
+</div>
+<div class="grp">
+  <a class="gl" href="#g-extending">Extending the routing</a>
+  <ul class="index">
+    <li><a href="#upstream_inflow_patch">Upstream inflow</a></li>
+    <li><a href="#diffusive_mainstem">Diffusive mainstem</a></li>
+  </ul>
+</div>
+<div class="grp">
+  <a class="gl" href="#g-corrections">Corrections</a>
+  <ul class="index">
+    <li><a href="#wrfhydro_mc_x_factor">X factor</a></li>
+    <li><a href="#kernel_fixes">Kernel fixes</a></li>
+  </ul>
+</div>
+<div class="grp">
+  <a class="gl" href="#g-data">NWM data</a>
+  <ul class="index">
+    <li><a href="#routelink_topwidth">Floodplain width</a></li>
+    <li><a href="#nwm_parameter_archives">Parameter files</a></li>
+  </ul>
+</div>
+</div>
 
-<!-- ============================================================================== -->
-<article id="wrfhydro_mc_x_factor">
-  <h2>How much does correcting a factor-of-2 bug change routed flows?</h2>
-  <span class="kind">WRF-Hydro and T-Route · Potomac network, synthetic storm · <code>repro/wrfhydro_mc_x_factor</code></span>
-  <div class="body">
-    <div class="text">
-      <p class="take">WRF-Hydro's MC code had a bug in the implementation which cut physical diffusion
-      under some conditions. We found and fixed the bug
-      (<a href="https://github.com/NCAR/wrf_hydro_nwm_public/pull/923">NCAR/wrf_hydro_nwm_public#923</a>) and
-      have proposed fixes to the NOAA-OWP and CIROH-UA forks of T-Route. This package shows how and when the
-      fix changes routed flows.</p>
-      <ul class="links">
-        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/wrfhydro_mc_x_factor">README and code</a></li>
-        <li><a href="https://github.com/NCAR/wrf_hydro_nwm_public/issues/921">NCAR/wrf_hydro_nwm_public#921</a> <span class="what">issue: Muskingum X factor error</span></li>
-        <li><a href="https://github.com/NCAR/wrf_hydro_nwm_public/pull/923">NCAR/wrf_hydro_nwm_public#923</a> <span class="what">fix, merged 2026-12-03</span></li>
-        <li><a href="https://github.com/NOAA-OWP/t-route/pull/910">NOAA-OWP/t-route#910</a> <span class="what">T-Route port, merged 2026-12-04</span> · <a href="https://github.com/CIROH-UA/t-route/pull/57">CIROH-UA/t-route#57</a> <span class="what">open</span></li>
-        <li><a href="https://github.com/NCAR/wrf_hydro_nwm_public/commit/4f4ddf9e6adada78d25baea9bb74ef75f841c663">WRF-Hydro commit 4f4ddf9e</a> · <a href="https://github.com/NOAA-OWP/t-route/commit/39810e4ddea3f8a40a20ac59558f472bd08b109f">T-Route commit 39810e4</a> <span class="what">where the factor entered each code</span></li>
-      </ul>
-    </div>
-    <figure>
-      <a class="frame" href="img/wrfhydro_mc_x_factor.png"><img src="img/wrfhydro_mc_x_factor.png" width="1000" height="933" loading="lazy"
-        alt="Map of the Potomac River network with circles at gauges, shaded by how much the X correction lowers the flood peak: up to 3.7% on mid-size rivers, 1.7% at the outlet, near zero on small streams."></a>
-      <figcaption>Map of peak changes at gages for the test case in this package. In general, on the Potomac
-      under NWM settings, flood peaks on rivers draining more than about 650 km² drop 1.5–3.7% and arrive
-      1–3 h later. Small streams barely change, and no water is lost. Discussion: NCAR #921 and #923;
-      T-Route #910 and #57.</figcaption>
-    </figure>
-  </div>
-  <p class="status"><b>Status:</b> <code>check.py</code> passes (462/462), macOS arm64, 2026-12-07. Reviewed in part by James Halgren (README, 2026-11-02).</p>
-</article>
+<details class="group" id="g-numerics" open>
+<summary><h2>Numerics, performance, and workload<span>7 experiments</span></h2></summary>
 
 <!-- ============================================================================== -->
 <article id="short_ts_switch" class="stack">
@@ -193,6 +209,37 @@ help from AI (Claude, mostly) and are under active review. Please note the revie
 </article>
 
 <!-- ============================================================================== -->
+<article id="mc_courant_timestep">
+  <h2>What happens when the Courant number exceeds 1.0?</h2>
+  <span class="kind">Synthetic 20 km channel, 2020 kernels pinned by commit · <code>repro/mc_courant_timestep</code></span>
+  <div class="body">
+    <div class="text">
+      <p class="take">The Courant number C is the ratio of how far a flood wave travels in one time step to the
+      length of the routing segments. When C exceeds 1, there are guaranteed numerical artifacts (diffusion)
+      introduced into the computation. There are also other errors that creep in when the Courant number becomes
+      much below 1.0. These errors are introduced smoothly, with additional spreading and attenuation of the
+      floodwave with C&gt;1.0 and a brief dip in outflow at the start of a rising wave for C well below 1.0. However,
+      under all these conditions, the scheme does not oscillate repeatedly or blow up, which is one reason the MC was
+      chosen and implemented in this way for operational use. This package replicates and amplifies Adam
+      Wlostowski's 2020 experiment using a synthetic channel to show the behavior of the MC scheme under different
+      Courant numbers.</p>
+      <ul class="links">
+        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/mc_courant_timestep">README and code</a></li>
+        <li><a href="https://github.com/NOAA-OWP/t-route/issues/150#issuecomment-704439409">NOAA-OWP/t-route#150</a> <span class="what">the 2020 result (Adam Wlostowski, 2020-10-06)</span></li>
+        <li><a href="https://github.com/NOAA-OWP/t-route/pull/152">NOAA-OWP/t-route#152</a> <span class="what">Courant output in the MC module, merged 2020-10-16</span></li>
+      </ul>
+    </div>
+    <figure>
+      <a class="frame" href="img/mc_courant_timestep.png"><img src="img/mc_courant_timestep.png" width="900" height="550" loading="lazy"
+        alt="Outlet hydrographs of a Gaussian pulse: the runs at dt = 30, 60 and 120 s overlap; at dt = 300 s (max C = 1.8) and 600 s (max C = 3.6) the peak arrives later and lower."></a>
+      <figcaption>Outlet hydrographs of a flood pulse for time steps of 30 to 600 s. Up to C ≈ 0.7 nothing changes; the
+      runs reaching C = 1.8 and 3.6 arrive later and lower, with no oscillation at any time step.</figcaption>
+    </figure>
+  </div>
+  <p class="status"><b>Status:</b> primary reproduced exactly (macOS arm64, 2026-12-07; earlier also Docker linux/arm64). Exploratory notebook: 4 of 7 runs reproduced. Extension (2026-10-08) AI-assembled, not yet reviewed.</p>
+</article>
+
+<!-- ============================================================================== -->
 <article id="network_stats">
   <h2>How many independent river networks does the NWM have?</h2>
   <span class="kind">NWM v3.1.7 RouteLink, all four domains · <code>repro/network_stats</code></span>
@@ -216,39 +263,6 @@ help from AI (Claude, mostly) and are under active review. Please note the revie
     </figure>
   </div>
   <p class="status"><b>Status:</b> <code>check.py</code> passes (1280/1280), macOS arm64, 2026-12-07.</p>
-</article>
-
-<!-- ============================================================================== -->
-<article id="perf_2022">
-  <h2>How fast does T-Route route a CONUS year, compared with WRF-Hydro?</h2>
-  <span class="kind">T-Route 2022-era code (<code>a6efbf4e</code>) and current code (CIROH-UA <code>d29f663</code>) · CONUS, January 2018 · <code>repro/perf_2022</code></span>
-  <div class="body">
-    <div class="text">
-      <p class="take">In February 2022 a one-year CONUS channel-only run took 22 h in T-Route and 4.5 h in
-      WRF-Hydro (t-route #526); it is the only head-to-head timing on record. We reran January 2018 on one
-      16-core machine with the code of that week and with today's code, and scaled to a year: 5.6 h and 10.2 h.
-      Today's code is slower, and some of its parallel modes keep only about one core busy, so there is speed to
-      recover. The full comparison, WRF-Hydro on the same machine with cores counted, is underway.</p>
-      <ul class="links">
-        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/perf_2022">README and code</a></li>
-        <li><a href="https://github.com/NOAA-OWP/t-route/issues/526#issuecomment-1049031284">NOAA-OWP/t-route#526</a> <span class="what">the 2022 figures (Adam Wlostowski, 2022-02-23)</span></li>
-      </ul>
-    </div>
-    <figure>
-      <div class="tw"><table>
-        <thead><tr><th>Method (loop)</th><th>2022-era code</th><th>current code</th></tr></thead>
-        <tbody>
-          <tr><td>clustered JIT (24 h)</td><td>5.6 h</td><td>10.2 h</td></tr>
-          <tr><td>clustered JIT (12 h)</td><td>8.4 h</td><td>17.7 h</td></tr>
-          <tr><td>JIT, unclustered (24 h)</td><td>19.8 h</td><td>292 h</td></tr>
-          <tr><td>by network (24 h)</td><td>76.5 h</td><td>271 h</td></tr>
-        </tbody>
-      </table></div>
-      <figcaption>One CONUS year, extrapolated from January 2018 (12 workers, original kernels). Reported in
-      2022: t-route 22 h, WRF-Hydro 4.5 h.</figcaption>
-    </figure>
-  </div>
-  <p class="status"><b>Status:</b> stage ii-a (CONUS January 2018, 4 builds × 4 settings) ran on the reference machine 2026-11-10 to 11-15; all 16 cases succeeded. The year, the WRF-Hydro reference and the <code>nogil</code> builds are not run yet. AI-written, not reviewed.</p>
 </article>
 
 <!-- ============================================================================== -->
@@ -290,35 +304,104 @@ help from AI (Claude, mostly) and are under active review. Please note the revie
 </article>
 
 <!-- ============================================================================== -->
-<article id="kernel_fixes">
-  <h2>What bugs were in T-Route's MC kernel, and do the fixes change the results?</h2>
-  <span class="kind">Patch series on CIROH-UA <code>d29f663</code> · 46,128-case kernel harness, Potomac and Lower Colorado runs · <code>repro/kernel_fixes</code></span>
+<article id="perf_2022">
+  <h2>How fast does T-Route route a CONUS year, compared with WRF-Hydro?</h2>
+  <span class="kind">T-Route 2022-era code (<code>a6efbf4e</code>) and current code (CIROH-UA <code>d29f663</code>) · CONUS, January 2018 · <code>repro/perf_2022</code></span>
   <div class="body">
     <div class="text">
-      <p class="take">T-Route's earlier MC kernels had coding errors that WRF-Hydro's own routine does not.
-      These were introduced by small changes that streamlined maintenance but apparently introduced bugs.
-      WRF-Hydro had several bugs as well. This experiment traces where those fixes have been made and their
-      (relatively small) impact on the results.</p>
+      <p class="take">In February 2022 a one-year CONUS channel-only run took 22 h in T-Route and 4.5 h in
+      WRF-Hydro (t-route #526); it is the only head-to-head timing on record. We reran January 2018 on one
+      16-core machine with the code of that week and with today's code, and scaled to a year: 5.6 h and 10.2 h.
+      Today's code is slower, and some of its parallel modes keep only about one core busy, so there is speed to
+      recover. The full comparison, WRF-Hydro on the same machine with cores counted, is underway.</p>
       <ul class="links">
-        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/kernel_fixes">README, patches and harness</a></li>
-        <li><a href="https://github.com/NGWPC/t-route/pull/123">NGWPC/t-route#123</a> · <a href="https://github.com/NGWPC/t-route/pull/127">#127</a> <span class="what">Taher Chegini's fixes, merged 2026-08-21 and 2026-09-17</span></li>
-        <li><a href="https://github.com/CIROH-UA/rs_route/pull/7">CIROH-UA/rs_route#7</a> <span class="what">Brodie Alexander's fix, merged 2026-04-03</span></li>
+        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/perf_2022">README and code</a></li>
+        <li><a href="https://github.com/NOAA-OWP/t-route/issues/526#issuecomment-1049031284">NOAA-OWP/t-route#526</a> <span class="what">the 2022 figures (Adam Wlostowski, 2022-02-23)</span></li>
       </ul>
     </div>
     <figure>
       <div class="tw"><table>
+        <thead><tr><th>Method (loop)</th><th>2022-era code</th><th>current code</th></tr></thead>
         <tbody>
-          <tr><td>Kernel test cases</td><td>46,128</td></tr>
-          <tr><td>Potomac outlet peak, all eight patches</td><td>1587 → 1586 m³/s (−0.06%)</td></tr>
-          <tr><td>Volume change, all eight patches</td><td>&lt; 0.25%</td></tr>
-          <tr><td>Volume lost with patch 0006 but without 0008 (Lower Colorado cold starts)</td><td>13–16%</td></tr>
+          <tr><td>clustered JIT (24 h)</td><td>5.6 h</td><td>10.2 h</td></tr>
+          <tr><td>clustered JIT (12 h)</td><td>8.4 h</td><td>17.7 h</td></tr>
+          <tr><td>JIT, unclustered (24 h)</td><td>19.8 h</td><td>292 h</td></tr>
+          <tr><td>by network (24 h)</td><td>76.5 h</td><td>271 h</td></tr>
         </tbody>
       </table></div>
-      <figcaption>Patch 0006 must never be taken without 0008. Potomac with <code>assume_short_ts</code> False, dt = 300 s.</figcaption>
+      <figcaption>One CONUS year, extrapolated from January 2018 (12 workers, original kernels). Reported in
+      2022: t-route 22 h, WRF-Hydro 4.5 h.</figcaption>
     </figure>
   </div>
-  <p class="status"><b>Status:</b> <code>check.py</code> passes (140/140), macOS arm64, 2026-10-09. AI-written, not yet reviewed.</p>
+  <p class="status"><b>Status:</b> stage ii-a (CONUS January 2018, 4 builds × 4 settings) ran on the reference machine 2026-11-10 to 11-15; all 16 cases succeeded. The year, the WRF-Hydro reference and the <code>nogil</code> builds are not run yet. AI-written, not reviewed.</p>
 </article>
+
+<!-- ============================================================================== -->
+<article id="mc_cost_variability">
+  <h2>How much more does it cost to compute a flood with the MC kernel?</h2>
+  <span class="kind">Potomac case, every kernel call counted · <code>repro/mc_cost_variability</code></span>
+  <div class="body">
+    <div class="text">
+      <p class="take">Each Muskingum-Cunge calculation solves for depth by iteration, so its cost depends on the flow.
+      We counted the secant iterations in every Muskingum-Cunge call on the Potomac and saw that a flood-time call
+      costs about 25% more than a calm one (2.9 iterations against 2.3, typically 3 instead of 2). These per-call
+      costs feed the scheduling model in the JIT scheduling experiment.</p>
+      <ul class="links">
+        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/mc_cost_variability">README and code</a></li>
+      </ul>
+    </div>
+    <figure>
+      <div class="tw"><table>
+        <thead><tr><th>Run</th><th>mean secant iterations per call</th></tr></thead>
+        <tbody>
+          <tr><td>calm</td><td>2.33</td></tr>
+          <tr><td>25 mm storm, flood calls</td><td>2.91</td></tr>
+          <tr><td>100 mm storm, flood calls</td><td>2.90</td></tr>
+        </tbody>
+      </table></div>
+      <figcaption>Flood: flow at least twice baseflow. Larger storms do not raise the mean further.</figcaption>
+    </figure>
+  </div>
+  <p class="status"><b>Status:</b> <code>check.py</code> passes (57/57), macOS arm64, 2026-10-30. Counted in a port of the kernel, not the compiled kernel. AI-built, not reviewed.</p>
+</article>
+
+<!-- ============================================================================== -->
+<article id="nwm_scale">
+  <h2>How much channel routing does the NWM do in a day?</h2>
+  <span class="kind">NOMADS catalog of one day (2026-10-29), every <code>channel_rt</code> file · <code>repro/nwm_scale</code></span>
+  <div class="body">
+    <div class="text">
+      <p class="take">The operational NWM completes approximately 675 billion Muskingum-Cunge calculations every day,
+      considering all channel segments, every 5-minute timestep, and every forecast configuration and ensemble member.
+      This is up about 17% from the earlier versions of NWM, with changes to forecast configurations and extension of
+      the domain. Assuming continuous routing execution, that is one segment/timestep calculation every 130
+      nanoseconds to finish in 24 hours, faster than any version of T-Route we have timed. That, combined with the
+      impracticality of continuous simulation (the routing must wait for hydrology calculations to complete,
+      simulation starts wait for meteorological data, etc.), means parallel execution is not optional for operational
+      applications.</p>
+      <ul class="links">
+        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/nwm_scale">README and catalog</a></li>
+      </ul>
+    </div>
+    <figure>
+      <div class="tw"><table>
+        <thead><tr><th></th><th>calculations per day</th><th>simulated hours per day</th></tr></thead>
+        <tbody>
+          <tr><td>2020 spreadsheet</td><td>5.79×10¹¹</td><td>17,880</td></tr>
+          <tr><td>now, all domains</td><td>6.75×10¹¹</td><td>27,480</td></tr>
+          <tr><td>now, CONUS only</td><td>6.40×10¹¹</td><td>19,208</td></tr>
+        </tbody>
+      </table></div>
+      <figcaption>Calculations and simulated hours per day, early NWM vs. current.</figcaption>
+    </figure>
+  </div>
+  <p class="status"><b>Status:</b> 2026-10-29/30. AI-assembled, not reviewed.</p>
+</article>
+
+</details>
+
+<details class="group" id="g-extending" open>
+<summary><h2>Extending the routing<span>2 experiments</span></h2></summary>
 
 <!-- ============================================================================== -->
 <article id="upstream_inflow_patch">
@@ -389,98 +472,77 @@ help from AI (Claude, mostly) and are under active review. Please note the revie
   <p class="status"><b>Status:</b> <code>check.py</code> passes (228/228), macOS arm64, 2026-12-07. Not yet reviewed.</p>
 </article>
 
+</details>
+
+<details class="group" id="g-corrections" open>
+<summary><h2>Corrections<span>2 experiments</span></h2></summary>
+
 <!-- ============================================================================== -->
-<article id="mc_courant_timestep">
-  <h2>What happens when the Courant number exceeds 1.0?</h2>
-  <span class="kind">Synthetic 20 km channel, 2020 kernels pinned by commit · <code>repro/mc_courant_timestep</code></span>
+<article id="wrfhydro_mc_x_factor">
+  <h2>How much does correcting a factor-of-2 bug change routed flows?</h2>
+  <span class="kind">WRF-Hydro and T-Route · Potomac network, synthetic storm · <code>repro/wrfhydro_mc_x_factor</code></span>
   <div class="body">
     <div class="text">
-      <p class="take">The Courant number C is the ratio of how far a flood wave travels in one time step to the
-      length of the routing segments. When C exceeds 1, there are guaranteed numerical artifacts (diffusion)
-      introduced into the computation. There are also other errors that creep in when the Courant number becomes
-      much below 1.0. These errors are introduced smoothly, with additional spreading and attenuation of the
-      floodwave with C&gt;1.0 and a brief dip in outflow at the start of a rising wave for C well below 1.0. However,
-      under all these conditions, the scheme does not oscillate repeatedly or blow up, which is one reason the MC was
-      chosen and implemented in this way for operational use. This package replicates and amplifies Adam
-      Wlostowski's 2020 experiment using a synthetic channel to show the behavior of the MC scheme under different
-      Courant numbers.</p>
+      <p class="take">WRF-Hydro's MC code had a bug in the implementation which cut physical diffusion
+      under some conditions. We found and fixed the bug
+      (<a href="https://github.com/NCAR/wrf_hydro_nwm_public/pull/923">NCAR/wrf_hydro_nwm_public#923</a>) and
+      have proposed fixes to the NOAA-OWP and CIROH-UA forks of T-Route. This package shows how and when the
+      fix changes routed flows.</p>
       <ul class="links">
-        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/mc_courant_timestep">README and code</a></li>
-        <li><a href="https://github.com/NOAA-OWP/t-route/issues/150#issuecomment-704439409">NOAA-OWP/t-route#150</a> <span class="what">the 2020 result (Adam Wlostowski, 2020-10-06)</span></li>
-        <li><a href="https://github.com/NOAA-OWP/t-route/pull/152">NOAA-OWP/t-route#152</a> <span class="what">Courant output in the MC module, merged 2020-10-16</span></li>
+        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/wrfhydro_mc_x_factor">README and code</a></li>
+        <li><a href="https://github.com/NCAR/wrf_hydro_nwm_public/issues/921">NCAR/wrf_hydro_nwm_public#921</a> <span class="what">issue: Muskingum X factor error</span></li>
+        <li><a href="https://github.com/NCAR/wrf_hydro_nwm_public/pull/923">NCAR/wrf_hydro_nwm_public#923</a> <span class="what">fix, merged 2026-12-03</span></li>
+        <li><a href="https://github.com/NOAA-OWP/t-route/pull/910">NOAA-OWP/t-route#910</a> <span class="what">T-Route port, merged 2026-12-04</span> · <a href="https://github.com/CIROH-UA/t-route/pull/57">CIROH-UA/t-route#57</a> <span class="what">open</span></li>
+        <li><a href="https://github.com/NCAR/wrf_hydro_nwm_public/commit/4f4ddf9e6adada78d25baea9bb74ef75f841c663">WRF-Hydro commit 4f4ddf9e</a> · <a href="https://github.com/NOAA-OWP/t-route/commit/39810e4ddea3f8a40a20ac59558f472bd08b109f">T-Route commit 39810e4</a> <span class="what">where the factor entered each code</span></li>
       </ul>
     </div>
     <figure>
-      <a class="frame" href="img/mc_courant_timestep.png"><img src="img/mc_courant_timestep.png" width="900" height="550" loading="lazy"
-        alt="Outlet hydrographs of a Gaussian pulse: the runs at dt = 30, 60 and 120 s overlap; at dt = 300 s (max C = 1.8) and 600 s (max C = 3.6) the peak arrives later and lower."></a>
-      <figcaption>Outlet hydrographs of a flood pulse for time steps of 30 to 600 s. Up to C ≈ 0.7 nothing changes; the
-      runs reaching C = 1.8 and 3.6 arrive later and lower, with no oscillation at any time step.</figcaption>
+      <a class="frame" href="img/wrfhydro_mc_x_factor.png"><img src="img/wrfhydro_mc_x_factor.png" width="1000" height="933" loading="lazy"
+        alt="Map of the Potomac River network with circles at gauges, shaded by how much the X correction lowers the flood peak: up to 3.7% on mid-size rivers, 1.7% at the outlet, near zero on small streams."></a>
+      <figcaption>Map of peak changes at gages for the test case in this package. In general, on the Potomac
+      under NWM settings, flood peaks on rivers draining more than about 650 km² drop 1.5–3.7% and arrive
+      1–3 h later. Small streams barely change, and no water is lost. Discussion: NCAR #921 and #923;
+      T-Route #910 and #57.</figcaption>
     </figure>
   </div>
-  <p class="status"><b>Status:</b> primary reproduced exactly (macOS arm64, 2026-12-07; earlier also Docker linux/arm64). Exploratory notebook: 4 of 7 runs reproduced. Extension (2026-10-08) AI-assembled, not yet reviewed.</p>
+  <p class="status"><b>Status:</b> <code>check.py</code> passes (462/462), macOS arm64, 2026-12-07. Reviewed in part by James Halgren (README, 2026-11-02).</p>
 </article>
 
 <!-- ============================================================================== -->
-<article id="mc_cost_variability">
-  <h2>How much more does it cost to compute a flood with the MC kernel?</h2>
-  <span class="kind">Potomac case, every kernel call counted · <code>repro/mc_cost_variability</code></span>
+<article id="kernel_fixes">
+  <h2>What bugs were in T-Route's MC kernel, and do the fixes change the results?</h2>
+  <span class="kind">Patch series on CIROH-UA <code>d29f663</code> · 46,128-case kernel harness, Potomac and Lower Colorado runs · <code>repro/kernel_fixes</code></span>
   <div class="body">
     <div class="text">
-      <p class="take">Each Muskingum-Cunge calculation solves for depth by iteration, so its cost depends on the flow.
-      We counted the secant iterations in every Muskingum-Cunge call on the Potomac and saw that a flood-time call
-      costs about 25% more than a calm one (2.9 iterations against 2.3, typically 3 instead of 2). These per-call
-      costs feed the scheduling model in the JIT scheduling experiment.</p>
+      <p class="take">T-Route's earlier MC kernels had coding errors that WRF-Hydro's own routine does not.
+      These were introduced by small changes that streamlined maintenance but apparently introduced bugs.
+      WRF-Hydro had several bugs as well. This experiment traces where those fixes have been made and their
+      (relatively small) impact on the results.</p>
       <ul class="links">
-        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/mc_cost_variability">README and code</a></li>
+        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/kernel_fixes">README, patches and harness</a></li>
+        <li><a href="https://github.com/NGWPC/t-route/pull/123">NGWPC/t-route#123</a> · <a href="https://github.com/NGWPC/t-route/pull/127">#127</a> <span class="what">Taher Chegini's fixes, merged 2026-08-21 and 2026-09-17</span></li>
+        <li><a href="https://github.com/CIROH-UA/rs_route/pull/7">CIROH-UA/rs_route#7</a> <span class="what">Brodie Alexander's fix, merged 2026-04-03</span></li>
       </ul>
     </div>
     <figure>
       <div class="tw"><table>
-        <thead><tr><th>Run</th><th>mean secant iterations per call</th></tr></thead>
         <tbody>
-          <tr><td>calm</td><td>2.33</td></tr>
-          <tr><td>25 mm storm, flood calls</td><td>2.91</td></tr>
-          <tr><td>100 mm storm, flood calls</td><td>2.90</td></tr>
+          <tr><td>Kernel test cases</td><td>46,128</td></tr>
+          <tr><td>Potomac outlet peak, all eight patches</td><td>1587 → 1586 m³/s (−0.06%)</td></tr>
+          <tr><td>Volume change, all eight patches</td><td>&lt; 0.25%</td></tr>
+          <tr><td>Volume lost with patch 0006 but without 0008 (Lower Colorado cold starts)</td><td>13–16%</td></tr>
         </tbody>
       </table></div>
-      <figcaption>Flood: flow at least twice baseflow. Larger storms do not raise the mean further.</figcaption>
+      <figcaption>Patch 0006 must never be taken without 0008. Potomac with <code>assume_short_ts</code> False, dt = 300 s.</figcaption>
     </figure>
   </div>
-  <p class="status"><b>Status:</b> <code>check.py</code> passes (57/57), macOS arm64, 2026-10-30. Counted in a port of the kernel, not the compiled kernel. AI-built, not reviewed.</p>
+  <p class="status"><b>Status:</b> <code>check.py</code> passes (140/140), macOS arm64, 2026-10-09. AI-written, not yet reviewed.</p>
 </article>
 
-<!-- ============================================================================== -->
-<article id="nwm_scale">
-  <h2>How much channel routing does the NWM do in a day?</h2>
-  <span class="kind">NOMADS catalog of one day (2026-10-29), every <code>channel_rt</code> file · <code>repro/nwm_scale</code></span>
-  <div class="body">
-    <div class="text">
-      <p class="take">The operational NWM completes approximately 675 billion Muskingum-Cunge calculations every day,
-      considering all channel segments, every 5-minute timestep, and every forecast configuration and ensemble member.
-      This is up about 17% from the earlier versions of NWM, with changes to forecast configurations and extension of
-      the domain. Assuming continuous routing execution, that is one segment/timestep calculation every 130
-      nanoseconds to finish in 24 hours, faster than any version of T-Route we have timed. That, combined with the
-      impracticality of continuous simulation (the routing must wait for hydrology calculations to complete,
-      simulation starts wait for meteorological data, etc.), means parallel execution is not optional for operational
-      applications.</p>
-      <ul class="links">
-        <li><a href="https://github.com/jameshalgren/troute-lab/tree/main/repro/nwm_scale">README and catalog</a></li>
-      </ul>
-    </div>
-    <figure>
-      <div class="tw"><table>
-        <thead><tr><th></th><th>calculations per day</th><th>simulated hours per day</th></tr></thead>
-        <tbody>
-          <tr><td>2020 spreadsheet</td><td>5.79×10¹¹</td><td>17,880</td></tr>
-          <tr><td>now, all domains</td><td>6.75×10¹¹</td><td>27,480</td></tr>
-          <tr><td>now, CONUS only</td><td>6.40×10¹¹</td><td>19,208</td></tr>
-        </tbody>
-      </table></div>
-      <figcaption>Calculations and simulated hours per day, early NWM vs. current.</figcaption>
-    </figure>
-  </div>
-  <p class="status"><b>Status:</b> 2026-10-29/30. AI-assembled, not reviewed.</p>
-</article>
+</details>
+
+<details class="group" id="g-data" open>
+<summary><h2>NWM data<span>2 experiments</span></h2></summary>
 
 <!-- ============================================================================== -->
 <article id="routelink_topwidth">
@@ -538,6 +600,9 @@ help from AI (Claude, mostly) and are under active review. Please note the revie
   </div>
   <p class="status"><b>Status:</b> offline rebuild reproduces the catalog, macOS arm64, 2026-11-12. No <code>check.py</code> (a catalog, not an experiment). AI-assembled; review to be confirmed.</p>
 </article>
+
+</details>
+
 
 <footer>Summaries on this page are drawn from each experiment's README and the linked issues and pull
 requests. Every number comes from the experiment's own results; see its README for inputs, versions and
@@ -606,6 +671,22 @@ caveats.</footer>
     });
   }).catch(function () {});
 })();
+</script>
+<script>
+{
+  const openFor = (hash) => {
+    if (!hash || hash.length < 2) return;
+    const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+    const d = el && (el.matches('details.group') ? el : el.closest('details.group'));
+    if (d && !d.open) d.open = true;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (a) openFor(a.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', () => openFor(location.hash));
+  openFor(location.hash);
+}
 </script>
 </body>
 </html>
