@@ -150,7 +150,7 @@ help from AI (Claude, mostly) and are under active review. Please note the revie
       T-Route #910 and #57.</figcaption>
     </figure>
   </div>
-  <p class="status"><b>Status:</b> <code>check.py</code> passes (462/462), macOS arm64, 2026-11-02. Reviewed in part by James Halgren (README, 2026-11-02).</p>
+  <p class="status"><b>Status:</b> <code>check.py</code> passes (462/462), macOS arm64, 2026-12-07. Reviewed in part by James Halgren (README, 2026-11-02).</p>
 </article>
 
 <!-- ============================================================================== -->
@@ -189,7 +189,7 @@ help from AI (Claude, mostly) and are under active review. Please note the revie
       this. Discussion: <a href="https://github.com/NOAA-OWP/t-route/issues/156">NOAA-OWP/t-route #156</a>.</figcaption>
     </figure>
   </div>
-  <p class="status"><b>Status:</b> <code>check.py</code> passes, macOS arm64, 2026-10-07; rerun 2026-10-09 with the corrected kernel (483/483). Not yet reviewed.</p>
+  <p class="status"><b>Status:</b> <code>check.py</code> passes (483/483, corrected kernel), macOS arm64, 2026-12-07. Not yet reviewed.</p>
 </article>
 
 <!-- ============================================================================== -->
@@ -215,7 +215,7 @@ help from AI (Claude, mostly) and are under active review. Please note the revie
       CONUS work. Explore any network in the <a href="../">basin explorer</a>.</figcaption>
     </figure>
   </div>
-  <p class="status"><b>Status:</b> <code>check.py</code> passes (398/398), macOS arm64, 2026-10-06.</p>
+  <p class="status"><b>Status:</b> <code>check.py</code> passes (1280/1280), macOS arm64, 2026-12-07.</p>
 </article>
 
 <!-- ============================================================================== -->
@@ -386,7 +386,7 @@ help from AI (Claude, mostly) and are under active review. Please note the revie
       to the reaches that are error-flagged and deep enough to survey by boat.</figcaption>
     </figure>
   </div>
-  <p class="status"><b>Status:</b> <code>check.py</code> passes (228/228), macOS arm64, 2026-10-28. Not yet reviewed.</p>
+  <p class="status"><b>Status:</b> <code>check.py</code> passes (228/228), macOS arm64, 2026-12-07. Not yet reviewed.</p>
 </article>
 
 <!-- ============================================================================== -->
@@ -417,7 +417,7 @@ help from AI (Claude, mostly) and are under active review. Please note the revie
       runs reaching C = 1.8 and 3.6 arrive later and lower, with no oscillation at any time step.</figcaption>
     </figure>
   </div>
-  <p class="status"><b>Status:</b> primary reproduced exactly (macOS arm64 and Docker linux/arm64). Exploratory notebook: 4 of 7 runs reproduced. Extension (2026-10-08) AI-assembled, not yet reviewed.</p>
+  <p class="status"><b>Status:</b> primary reproduced exactly (macOS arm64, 2026-12-07; earlier also Docker linux/arm64). Exploratory notebook: 4 of 7 runs reproduced. Extension (2026-10-08) AI-assembled, not yet reviewed.</p>
 </article>
 
 <!-- ============================================================================== -->
@@ -593,8 +593,10 @@ caveats.</footer>
           a.href = st.code_url; a.textContent = id;
           a.title = 'The experiment code this figure was made from';
           p.append(a);
-        } else {
+        } else if (id) {
           p.append(id + (st.public ? '' : ' (private working repo)'));
+        } else {
+          p.append('not recorded');
         }
         p.append(st.uncommitted_changes ? ', with uncommitted changes.' : '.');
       } else {

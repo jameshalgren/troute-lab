@@ -10,7 +10,7 @@ is redrawn here. Rerun after rerunning an experiment whose figure is listed belo
 
     uv run explorer/scripts/build_experiment_images.py
     uv run explorer/scripts/build_experiment_images.py --from DIR
-        # read the figures from another checkout (DIR/repro/...) that has run the experiments
+        # read the figures from DIR/repro/... instead of this repo's repro/
 
 The results/ folders are not committed, so the source figures exist only in a checkout
 where the experiment has been run. Missing sources are reported and skipped, and the
@@ -23,13 +23,11 @@ page shows under each image ("Run 9 Oct 2026. Commit 6d480b7."), and into the PN
 metadata. It also warns when a run had uncommitted changes, when the experiment's code has
 changed since the run's commit, or when there is no run record at all.
 
-Published images come from runs in a checkout of the public repo (decided 2026-12-07), so
-the commit is one a reader can open; the page links it to that version of the experiment:
-
-    uv run explorer/scripts/build_experiment_images.py --from <checkout of the public repo>
-
-Runs from any other checkout (such as this private one) are stamped "(private working
-repo)", with no link, and the script warns.
+The page links each commit to that version of the experiment in this repo. All git
+questions are asked of the experiment's own folder. A commit this repo doesn't have (a
+run made in some other working copy before the experiments moved here, 2026-12-07) is
+stamped "(private working repo)", with no link, and the script warns. So does a commit
+that isn't on GitHub's main yet (push before deploying).
 """
 from __future__ import annotations
 
@@ -70,26 +68,34 @@ def git(src_root: Path, *args: str) -> str:
     return r.stdout.strip() if r.returncode == 0 else ""
 
 
-def origin_repo(src_root: Path) -> str | None:
-    """owner/name of the checkout's GitHub origin, if any."""
-    m = re.search(r"github\.com[:/]([^/]+/[^/]+?)(?:\.git)?/?$", git(src_root, "remote", "get-url", "origin"))
+def origin_repo(d: Path) -> str | None:
+    """owner/name of the GitHub origin of the repo that holds folder d, if any."""
+    m = re.search(r"github\.com[:/]([^/]+/[^/]+?)(?:\.git)?/?$", git(d, "remote", "get-url", "origin"))
     return m.group(1) if m else None
+
+
+def has_commit(d: Path, commit: str) -> bool:
+    return subprocess.run(["git", "-C", str(d), "cat-file", "-e", f"{commit}^{{commit}}"],
+                          capture_output=True).returncode == 0
 
 
 def run_stamp(src_root: Path, name: str) -> dict:
     """The run record for one experiment, from its results/provenance.json."""
-    prov = src_root / "repro" / name / "results" / "provenance.json"
+    exp = (src_root / "repro" / name).resolve()  # follows the repro link into the public repo
+    prov = exp / "results" / "provenance.json"
     if not prov.exists():
         return {"run_utc": None, "commit": None, "uncommitted_changes": None,
                 "note": f"no run record (repro/{name}/results/provenance.json)"}
     d = json.loads(prov.read_text())
     pr = d.get("paper_repo") or {}  # the checkout the run happened in (key name is historical)
     commit = pr.get("commit")
-    public = origin_repo(src_root) == PUBLIC_REPO
+    # a real commit ID (early runs in a repo with no commits recorded the word "HEAD")
+    commit = commit if commit and re.fullmatch(r"[0-9a-f]{40}", commit) else None
+    public = bool(commit) and origin_repo(exp) == PUBLIC_REPO and has_commit(exp, commit)
     return {"run_utc": d.get("timestamp_utc"), "commit": commit,
             "uncommitted_changes": pr.get("experiment_dir_has_uncommitted_changes"),
             "public": public,
-            "code_url": f"https://github.com/{PUBLIC_REPO}/tree/{commit}/repro/{name}" if public and commit else None}
+            "code_url": f"https://github.com/{PUBLIC_REPO}/tree/{commit}/repro/{name}" if public else None}
 
 
 def warnings(src_root: Path, name: str, st: dict) -> list[str]:
@@ -97,16 +103,22 @@ def warnings(src_root: Path, name: str, st: dict) -> list[str]:
     if st["run_utc"] is None:
         w.append(st["note"])
         return w
+    exp = (src_root / "repro" / name).resolve()
     if not st.get("public"):
-        w.append(f"run in a checkout that is not {PUBLIC_REPO}: the page will cite a private commit")
+        w.append(f"the run's commit {(st['commit'] or 'not recorded')[:12]} is not in {PUBLIC_REPO}: "
+                 "the page will cite a private commit, or none")
+        return w
+    if not git(exp, "branch", "-r", "--contains", st["commit"]):
+        w.append(f"the run's commit {st['commit'][:7]} is not on GitHub yet: push before deploying, "
+                 "or the stamp's link will not open")
     if st["uncommitted_changes"]:
         w.append(f"the run had uncommitted changes in repro/{name}/ (commit {st['commit'][:7]} "
                  "does not hold all of the code that ran)")
     if st["commit"]:
-        changed = git(src_root, "diff", "--name-only", st["commit"], "HEAD", "--", f"repro/{name}",
-                      f":!repro/{name}/README.md", f":!repro/{name}/results")
+        changed = git(exp, "diff", "--relative", "--name-only", st["commit"], "HEAD", "--", ".",
+                      ":!README.md", ":!results")
         if changed:
-            files = [f.removeprefix(f"repro/{name}/") for f in changed.splitlines()]
+            files = changed.splitlines()
             w.append(f"code changed since the run's commit {st['commit'][:7]}: " + ", ".join(files))
     return w
 
