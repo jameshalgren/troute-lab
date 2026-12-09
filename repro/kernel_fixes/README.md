@@ -59,7 +59,7 @@ every T-Route build in this repository.
 | [0006](patches/0006-fix-kernel-stop-reading-a-failed-Secant-step-as-conv.patch) | False convergence: a negative Secant step, or a zero slope, sets `h_1 = h`. The step-size test reads that as a root, and the current iterate is published as the depth. In T-Route runs about 0.28% of kernel calls (Potomac) end this way | a negative step halves h; a zero slope is a stall, which triggers a retry | logic error (also in WRF-Hydro) | Taher Chegini, NGWPC #123 (af24a7c4) |
 | [0007](patches/0007-fix-kernel-hold-the-previous-depth-when-the-Secant-s.patch) | An abandoned search (4 retries) publishes its last iterate | hold the previous depth and re-evaluate the coefficients there | policy for non-convergence (WRF-Hydro publishes the iterate) | Taher Chegini, NGWPC #123 (ea62cc90, second half) |
 | [0008](patches/0008-fix-kernel-restart-the-Muskingum-Cunge-depth-search-.patch) | Once 0006 no longer accepts a false root, a search can settle on the degenerate near-zero-depth root (celerity ≈ 0, C3 = 1), where the segment passes its previous outflow whatever arrives | if the residual exceeds a tenth of the Muskingum estimate, restart from normal-depth seeds (up to 4 times) | **required companion of 0006** (an algorithm change, but without it 0006 loses water) | Taher Chegini, NGWPC #127 (4ecefec1) |
-| [optional/x-cunge-factor2](patches/optional/x-cunge-factor2.patch) | X = ½(1 − Q/(**2**·T·S0·Ck·Δx)) carries a factor 2 that Cunge's matching does not | drop the `2.0_prec*` in the four X expressions | **modelling question, under review in NCAR/wrf_hydro_nwm_public#923; off by default** | #921 / #923; [`../wrfhydro_mc_x_factor/`](../wrfhydro_mc_x_factor/) |
+| [optional/x-cunge-factor2](patches/optional/x-cunge-factor2.patch) | X = ½(1 − Q/(**2**·T·S0·Ck·Δx)) carries a factor 2 that Cunge's matching does not | drop the `2.0_prec*` in the four X expressions | **modelling question; off by default** (for the status of the upstream PRs and merges, see [the x-cunge-factor2.patch header (patches/optional/)](patches/optional/x-cunge-factor2.patch#L16-L20)) | #921 / #923; [`../wrfhydro_mc_x_factor/`](../wrfhydro_mc_x_factor/) |
 
 **0006 must never be taken without 0008.** Alone (level `L7`, kept only as a diagnostic),
 0006 lets searches fall onto the degenerate root:
@@ -251,7 +251,7 @@ from T-Route's cold start at depth 0.
 - The full rerun of `../short_ts_switch` with the corrected kernel has every dt; old and
   new values are in its `expected/kernel_update_2026-10-09.json`.
 
-**Optional Cunge-X patch** (corrected → corrected+x; under review in NCAR/wrf_hydro_nwm_public#923):
+**Optional Cunge-X patch** (corrected → corrected+x; for the status of the upstream PRs and merges, see [the x-cunge-factor2.patch header (patches/optional/)](patches/optional/x-cunge-factor2.patch#L16-L20)):
 
 | Run | Outlet peak | Peak time | Volume, network | Segments > 1% / > 10% of peak | Largest |
 |---|---|---|---|---|---|

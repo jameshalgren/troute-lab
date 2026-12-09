@@ -96,7 +96,8 @@ def kernel_level(kernel: str) -> tuple[int | None, bool, str]:
     trace = kernel.startswith("trace-")
     k = kernel.removeprefix("trace-")
     opt = ""
-    if k.endswith("+x"):          # optional Cunge-X patch (under review in NCAR/wrf_hydro_nwm_public#923)
+    if k.endswith("+x"):          # optional Cunge-X patch (upstream PRs and merges: see the
+                                  # x-cunge-factor2.patch header (repro/kernel_fixes/patches/optional/))
         k, opt = k[:-2], "x"
     elif k.startswith("L") and k.endswith("x"):
         k, opt = k[:-1], "x"

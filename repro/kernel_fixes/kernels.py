@@ -9,7 +9,8 @@ Variants (all from data/, see fetch_data.py):
                     hold depth, degenerate-root restart). L5 = without the package; L6
                     and L7 (0006 without 0008) are diagnostic only: they lose volume
   L<k>x        L<k> plus the OPTIONAL patch patches/optional/x-cunge-factor2.patch (Cunge's
-               X without the extra factor 2; under review in NCAR/wrf_hydro_nwm_public#923, off by default)
+               X without the extra factor 2; off by default; for the status of the upstream
+               PRs and merges, see the x-cunge-factor2.patch header (patches/optional/))
   ngwpc123     NGWPC/t-route at the merge of PR #123 (34e6984d)
   ngwpcdev     NGWPC/t-route development at 9a3c303e
 
