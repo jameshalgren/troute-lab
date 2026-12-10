@@ -160,6 +160,30 @@ divergence; its DivDASqKM is 730 km². See `AREA_NOTES` in `potomac_inputs.py`.
   and timing shifts within 0.063 h. The current-kernel peaks agree within 0.084%. So the
   fix behaves the same in both codes, which is what makes T-Route useful for testing kernel
   changes like this one.
+
+  Peak flow with the current kernel (STS ON, dt = 300 s): WRF-Hydro's verbatim routine
+  against T-Route with the `../kernel_fixes` patches (`results/potomac_compare.csv`, written
+  by `potomac_analyze.py`):
+
+  | Record point | WRF-Hydro (m³/s) | T-Route (m³/s) | Difference |
+  |---|--:|--:|--:|
+  | Potomac outlet (NWM feature 4539621) | 2194.84 | 2195.56 | +0.033% |
+  | Sligo Creek near Takoma Park, MD (USGS 01650800) | 5.40 | 5.40 | +0.000% |
+  | Marsh Run at Grimes, MD (USGS 01617800) | 14.26 | 14.26 | +0.007% |
+  | Bullskin Run below Kabletown, WV (USGS 01636464) | 16.44 | 16.45 | +0.024% |
+  | Opequon Creek near Berryville, VA (USGS 01615000) | 56.05 | 56.06 | +0.012% |
+  | Rock Creek at Joyce Rd, Washington, DC (USGS 01648010) | 53.93 | 53.94 | +0.017% |
+  | Monocacy River at Bridgeport, MD (USGS 01639000) | 208.25 | 208.29 | +0.017% |
+  | Antietam Creek near Sharpsburg, MD (USGS 01619500) | 200.56 | 200.61 | +0.025% |
+  | Conococheague Creek at Fairview, MD (USGS 01614500) | 359.92 | 360.08 | +0.046% |
+  | Cacapon River near Great Cacapon, WV (USGS 01611500) | 434.33 | 434.62 | +0.067% |
+  | S F Shenandoah River near Luray, VA (USGS 01629500) | 548.58 | 549.04 | +0.084% |
+  | Shenandoah River at Millville, WV (USGS 01636500) | 551.76 | 552.19 | +0.077% |
+  | Potomac River at Paw Paw, WV (USGS 01610000) | 1648.70 | 1649.56 | +0.052% |
+  | Potomac River at Hancock, MD (USGS 01613000) | 1792.13 | 1793.07 | +0.052% |
+  | Potomac River at Shepherdstown, WV (USGS 01618000) | 1775.63 | 1776.07 | +0.024% |
+  | Potomac River at Point of Rocks, MD (USGS 01638500) | 2294.39 | 2295.39 | +0.043% |
+  | Potomac River near Washington, DC (Little Falls) (USGS 01646500) | 2334.18 | 2335.02 | +0.036% |
 - **For context, STS OFF (real qdc)** (details in Appendix B):
   - The patch's effect is smaller and goes either way: outlet +1.08%, −0.42 h; Millville
     +4.38%, −2.75 h; Antietam −4.51%, +0.92 h.
