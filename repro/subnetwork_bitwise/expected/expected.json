@@ -1,0 +1,1544 @@
+{
+ "_about": "Expected results of run.sh (AI-written, Claude, 2026-12-09). Source: results/summary.json of the run on 2026-12-09, macOS arm64 (Apple M4 Max), Homebrew GCC 16.2.0 gfortran; T-Route CIROH-UA d29f663 built by ../short_ts_switch/build_troute.py. check.py compares bitwise_equal exactly. n_diff, max_abs_diff and segments_differing are recorded for the README, not checked: for the unpatched kernel they depend on what undefined memory holds (compiler, flags, process state).",
+ "platform": {
+  "system": "Darwin",
+  "release": "25.6.0",
+  "machine": "arm64",
+  "platform": "macOS-26.7.3-arm64-arm-64bit"
+ },
+ "subnetworks": {
+  "100000": {
+   "n_subnetworks": 1,
+   "n_orders": 1,
+   "downstream_n_upstream": {},
+   "n_connecting_nodes": 0
+  },
+  "10000": {
+   "n_subnetworks": 28,
+   "n_orders": 2,
+   "downstream_n_upstream": {
+    "2": 14,
+    "1": 10
+   },
+   "n_connecting_nodes": 27
+  },
+  "2000": {
+   "n_subnetworks": 81,
+   "n_orders": 6,
+   "downstream_n_upstream": {
+    "2": 46,
+    "1": 24
+   },
+   "n_connecting_nodes": 80
+  },
+  "500": {
+   "n_subnetworks": 178,
+   "n_orders": 12,
+   "downstream_n_upstream": {
+    "2": 92,
+    "1": 62
+   },
+   "n_connecting_nodes": 177
+  },
+  "100": {
+   "n_subnetworks": 425,
+   "n_orders": 32,
+   "downstream_n_upstream": {
+    "2": 226,
+    "1": 144,
+    "3": 2
+   },
+   "n_connecting_nodes": 424
+  }
+ },
+ "runs": [
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "serial",
+   "mode": "serial",
+   "target": null,
+   "error": null
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "serial_repeat",
+   "mode": "serial",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "by-network",
+   "mode": "by-network",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "jit_100000",
+   "mode": "by-subnetwork-jit",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "jit_10000",
+   "mode": "by-subnetwork-jit",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 1175197,
+    "velocity": 865642,
+    "depth": 1116806
+   },
+   "max_abs_diff": {
+    "flow": 0.009567,
+    "velocity": 0.005293,
+    "depth": 0.1703
+   },
+   "segments_differing": 1156
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "jit_2000",
+   "mode": "by-subnetwork-jit",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 1592789,
+    "velocity": 1073175,
+    "depth": 1502682
+   },
+   "max_abs_diff": {
+    "flow": 0.03446,
+    "velocity": 0.1842,
+    "depth": 0.4225
+   },
+   "segments_differing": 2421
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "jit_500",
+   "mode": "by-subnetwork-jit",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 3336620,
+    "velocity": 2561510,
+    "depth": 3315003
+   },
+   "max_abs_diff": {
+    "flow": 0.3142,
+    "velocity": 0.695,
+    "depth": 0.542
+   },
+   "segments_differing": 3818
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "jit_100",
+   "mode": "by-subnetwork-jit",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 5035488,
+    "velocity": 3936186,
+    "depth": 5132360
+   },
+   "max_abs_diff": {
+    "flow": 0.1577,
+    "velocity": 0.2791,
+    "depth": 0.3795
+   },
+   "segments_differing": 6245
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "jitc_100000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "jitc_10000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 1121700,
+    "velocity": 837030,
+    "depth": 1079660
+   },
+   "max_abs_diff": {
+    "flow": 0.009567,
+    "velocity": 0.003984,
+    "depth": 0.142
+   },
+   "segments_differing": 1163
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "jitc_2000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 1613044,
+    "velocity": 1069558,
+    "depth": 1491010
+   },
+   "max_abs_diff": {
+    "flow": 0.03446,
+    "velocity": 0.1842,
+    "depth": 0.4225
+   },
+   "segments_differing": 2420
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "jitc_500",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 3320995,
+    "velocity": 2564607,
+    "depth": 3308671
+   },
+   "max_abs_diff": {
+    "flow": 0.3142,
+    "velocity": 0.695,
+    "depth": 0.542
+   },
+   "segments_differing": 3789
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": true,
+   "label": "jitc_100",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 5121853,
+    "velocity": 4089363,
+    "depth": 5285062
+   },
+   "max_abs_diff": {
+    "flow": 0.1577,
+    "velocity": 0.2791,
+    "depth": 0.3795
+   },
+   "segments_differing": 6167
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "serial",
+   "mode": "serial",
+   "target": null,
+   "error": null
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "serial_repeat",
+   "mode": "serial",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "by-network",
+   "mode": "by-network",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "jit_100000",
+   "mode": "by-subnetwork-jit",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "jit_10000",
+   "mode": "by-subnetwork-jit",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 2550789,
+    "velocity": 1884053,
+    "depth": 2427232
+   },
+   "max_abs_diff": {
+    "flow": 4.734,
+    "velocity": 4.112,
+    "depth": 2.516
+   },
+   "segments_differing": 1314
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "jit_2000",
+   "mode": "by-subnetwork-jit",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 3649614,
+    "velocity": 2625416,
+    "depth": 3422210
+   },
+   "max_abs_diff": {
+    "flow": 29.28,
+    "velocity": 1.515,
+    "depth": 7.095
+   },
+   "segments_differing": 2803
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "jit_500",
+   "mode": "by-subnetwork-jit",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 4844681,
+    "velocity": 3695775,
+    "depth": 4605876
+   },
+   "max_abs_diff": {
+    "flow": 52.96,
+    "velocity": 3.711,
+    "depth": 8.368
+   },
+   "segments_differing": 4255
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "jit_100",
+   "mode": "by-subnetwork-jit",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 8819155,
+    "velocity": 7068815,
+    "depth": 8700838
+   },
+   "max_abs_diff": {
+    "flow": 32.35,
+    "velocity": 3.71,
+    "depth": 38.42
+   },
+   "segments_differing": 6874
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "jitc_100000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "jitc_10000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 2439074,
+    "velocity": 1763126,
+    "depth": 2322714
+   },
+   "max_abs_diff": {
+    "flow": 4.734,
+    "velocity": 4.112,
+    "depth": 2.516
+   },
+   "segments_differing": 1313
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "jitc_2000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 3727087,
+    "velocity": 2696246,
+    "depth": 3475734
+   },
+   "max_abs_diff": {
+    "flow": 30.77,
+    "velocity": 1.374,
+    "depth": 7.309
+   },
+   "segments_differing": 2819
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "jitc_500",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 4894166,
+    "velocity": 3752215,
+    "depth": 4686940
+   },
+   "max_abs_diff": {
+    "flow": 52.87,
+    "velocity": 3.715,
+    "depth": 10.03
+   },
+   "segments_differing": 4278
+  },
+  {
+   "kernel": "unpatched",
+   "assume_short_ts": false,
+   "label": "jitc_100",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": false,
+   "n_diff": {
+    "flow": 9154003,
+    "velocity": 7249318,
+    "depth": 8971651
+   },
+   "max_abs_diff": {
+    "flow": 33.32,
+    "velocity": 3.715,
+    "depth": 63.54
+   },
+   "segments_differing": 6823
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "serial",
+   "mode": "serial",
+   "target": null,
+   "error": null
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "serial_repeat",
+   "mode": "serial",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "by-network",
+   "mode": "by-network",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "jit_100000",
+   "mode": "by-subnetwork-jit",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "jit_10000",
+   "mode": "by-subnetwork-jit",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "jit_2000",
+   "mode": "by-subnetwork-jit",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "jit_500",
+   "mode": "by-subnetwork-jit",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "jit_100",
+   "mode": "by-subnetwork-jit",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "jitc_100000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "jitc_10000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "jitc_2000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "jitc_500",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": true,
+   "label": "jitc_100",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "serial",
+   "mode": "serial",
+   "target": null,
+   "error": null
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "serial_repeat",
+   "mode": "serial",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "by-network",
+   "mode": "by-network",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "jit_100000",
+   "mode": "by-subnetwork-jit",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "jit_10000",
+   "mode": "by-subnetwork-jit",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "jit_2000",
+   "mode": "by-subnetwork-jit",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "jit_500",
+   "mode": "by-subnetwork-jit",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "jit_100",
+   "mode": "by-subnetwork-jit",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "jitc_100000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "jitc_10000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "jitc_2000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "jitc_500",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "L1",
+   "assume_short_ts": false,
+   "label": "jitc_100",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "serial",
+   "mode": "serial",
+   "target": null,
+   "error": null
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "serial_repeat",
+   "mode": "serial",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "by-network",
+   "mode": "by-network",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "jit_100000",
+   "mode": "by-subnetwork-jit",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "jit_10000",
+   "mode": "by-subnetwork-jit",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "jit_2000",
+   "mode": "by-subnetwork-jit",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "jit_500",
+   "mode": "by-subnetwork-jit",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "jit_100",
+   "mode": "by-subnetwork-jit",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "jitc_100000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "jitc_10000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "jitc_2000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "jitc_500",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": true,
+   "label": "jitc_100",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "serial",
+   "mode": "serial",
+   "target": null,
+   "error": null
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "serial_repeat",
+   "mode": "serial",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "by-network",
+   "mode": "by-network",
+   "target": null,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "jit_100000",
+   "mode": "by-subnetwork-jit",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "jit_10000",
+   "mode": "by-subnetwork-jit",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "jit_2000",
+   "mode": "by-subnetwork-jit",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "jit_500",
+   "mode": "by-subnetwork-jit",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "jit_100",
+   "mode": "by-subnetwork-jit",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "jitc_100000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "jitc_10000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 10000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "jitc_2000",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 2000,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "jitc_500",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 500,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  },
+  {
+   "kernel": "corrected",
+   "assume_short_ts": false,
+   "label": "jitc_100",
+   "mode": "by-subnetwork-jit-clustered",
+   "target": 100,
+   "error": null,
+   "bitwise_equal": true,
+   "n_diff": {
+    "flow": 0,
+    "velocity": 0,
+    "depth": 0
+   },
+   "max_abs_diff": {
+    "flow": 0.0,
+    "velocity": 0.0,
+    "depth": 0.0
+   },
+   "segments_differing": 0
+  }
+ ]
+}
